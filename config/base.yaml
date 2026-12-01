@@ -4,42 +4,43 @@
 #
 #     npx openspec-config sync
 #
-# Change it via pull requests to this repo, then bump the version and publish.
 # Comments here are maintainer documentation only: generated files contain a
-# generated-header comment and none of the comments below.
+# generated-header comment and none of the comments below. Change this file
+# via pull request, then version and publish (see README for the semver
+# policy).
 
 schema: spec-driven
 
-# ---------------------------------------------------------------------------
-# context — instructions the agent receives for every artifact and operation.
-# Keep it short: everything here lands in the agent's context on every run.
-#
-# context: |
-#   Designs and tasks must cover Windows, macOS, and Linux
-#   Write all artifacts in English
-# ---------------------------------------------------------------------------
+context: |
+  Architecture decisions live in docs/adr/ (MADR format). Read in-force ADRs
+  before writing design.md. Do not contradict an accepted ADR without superseding it.
 
-# ---------------------------------------------------------------------------
-# rules — extra instructions for one artifact, keyed by artifact id.
-# Lines are added to that artifact's built-in guidance; other artifacts are
-# untouched.
-#
-# rules:
-#   proposal:
-#     - Keep proposals under 500 words
-#     - Always state what is out of scope
-#   tasks:
-#     - Break tasks into chunks of max 2 hours
-# ---------------------------------------------------------------------------
+rules:
+  tasks:
+    - "Follow Kent Beck's Canon TDD workflow: first list the behavioral test
+      scenarios without implementation design decisions."
+    - "Before implementing each behavior, turn exactly one test-list item into a
+      concrete, runnable test with setup, invocation, and meaningful assertions;
+      the test must fail for the intended reason."
+    - "Implement only enough to make the current failing test and all previous
+      tests pass. Do not weaken or remove assertions, and add newly discovered
+      scenarios to the test list."
+    - "After the tests pass, optionally refactor only to improve the
+      implementation design needed for the current increment, then return to the
+      next test-list item."
+    - "Do not batch-write all concrete tests before implementation, and do not
+      implement a behavior before its failing test exists."
+    - "Reference: https://newsletter.kentbeck.com/p/canon-tdd"
 
-# ---------------------------------------------------------------------------
-# operations — guidance for how apply and archive are carried out.
-#
-# operations:
-#   apply:
-#     guidance:
-#       - Run focused tests before the full suite
-#   archive:
-#     guidance:
-#       - Keep the completion summary concise
-# ---------------------------------------------------------------------------
+  design:
+    - Record each significant decision with context, options considered, choice
+      and consequences
+    - "Mark decisions that should become a permanent ADR with \"ADR: yes\""
+
+operations:
+  archive:
+    guidance:
+      - "Before archiving, write each \"ADR: yes\" decision to
+        docs/adr/NNNN-title.md, linking the archived change folder"
+      - "Never edit an accepted ADR; add a new one that supersedes it"
+skillsScope: project
