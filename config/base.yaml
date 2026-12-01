@@ -11,31 +11,36 @@
 
 schema: spec-driven
 
-# context — injected into every artifact and every operation. Keep it short:
-# everything here lands in the agent's context on every run.
-
 context: |
-  Personal projects maintained by a solo developer.
-  Prefer small, reversible changes with frequent commits.
-  Skip multi-team coordination, rollout strategies and approval workflows.
-
-# rules — extra guidance for one artifact, keyed by artifact id. Lines add to
-# that artifact's built-in guidance; other artifacts are untouched.
+  Architecture decisions live in docs/adr/ (MADR format). Read in-force ADRs
+  before writing design.md. Do not contradict an accepted ADR without superseding it.
 
 rules:
-  proposal:
-    - Keep proposals under 500 words
-    - Always state what is out of scope
   tasks:
-    - Break tasks into chunks of max 2 hours
-    - End every task with a commit
+    - "Follow Kent Beck's Canon TDD workflow: first list the behavioral test
+      scenarios without implementation design decisions."
+    - "Before implementing each behavior, turn exactly one test-list item into a
+      concrete, runnable test with setup, invocation, and meaningful assertions;
+      the test must fail for the intended reason."
+    - "Implement only enough to make the current failing test and all previous
+      tests pass. Do not weaken or remove assertions, and add newly discovered
+      scenarios to the test list."
+    - "After the tests pass, optionally refactor only to improve the
+      implementation design needed for the current increment, then return to the
+      next test-list item."
+    - "Do not batch-write all concrete tests before implementation, and do not
+      implement a behavior before its failing test exists."
+    - "Reference: https://newsletter.kentbeck.com/p/canon-tdd"
 
-# operations — advisory guidance for how apply and archive are carried out.
+  design:
+    - Record each significant decision with context, options considered, choice
+      and consequences
+    - "Mark decisions that should become a permanent ADR with \"ADR: yes\""
 
 operations:
-  apply:
-    guidance:
-      - Run focused tests before the full suite
   archive:
     guidance:
-      - Keep the completion summary concise
+      - "Before archiving, write each \"ADR: yes\" decision to
+        docs/adr/NNNN-title.md, linking the archived change folder"
+      - "Never edit an accepted ADR; add a new one that supersedes it"
+skillsScope: project
