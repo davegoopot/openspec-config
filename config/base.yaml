@@ -38,6 +38,21 @@ rules:
     - "Mark decisions that should become a permanent ADR with \"ADR: yes\""
 
 operations:
+  apply:
+    guidance:
+      - "Keep methods and functions short: a long one is doing too much,
+        hides its intent, and is hard to test or reuse."
+      - "Keep classes small: no more than about 10 methods each. A class
+        with more is collecting responsibilities that belong elsewhere;
+        split it."
+      - "Do one thing: each method and each class should do one thing. If
+        you need \"and\" to describe what it does, split it."
+      - "DRY: every piece of knowledge should have a single, unambiguous
+        representation; copies drift apart when the rules change."
+      - "Keep a uniform level of abstraction within each method: do not mix
+        high-level intent with low-level detail; push detail down into
+        helpers."
+      - "Reference: Glenn Vanderburg, 'Real Software Engineering' - https://davepotts.software/development/2026/12/06/real-software-engineering-glenn-vanderburg.html"
   archive:
     guidance:
       - "Before archiving, write each \"ADR: yes\" decision to
